@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import DeleteGreeting from "../components/deleteGreeting";
 import EditGreeting from "../components/editGreeting";
 //since we are using TypeScript we need to declare our type first
@@ -6,7 +8,7 @@ type Greeting = {
   _id: string;
 };
 export default async function Back() {
-  const baseUrl = "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
   const response = await fetch(`${baseUrl}/api`);
   const greetings: Greeting[] = await response.json();
   return (
